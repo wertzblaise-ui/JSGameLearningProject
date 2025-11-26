@@ -1,0 +1,50 @@
+.grid {
+    border: 1px solid black;
+    height: 180px;
+    width: 180px;
+    display:flex;
+    flex-wrap: wrap;
+}
+
+.grid div {
+    height:20px;
+    width: 20px;
+}
+
+.ending-block {
+    background-color: red;
+}
+
+.starting-block {
+    background-color: blue;
+}
+
+.log-left, .log-right {
+    background-color: lightblue;
+}
+
+.cars-left, .cars-right {
+    background-color: lightgray;
+}
+
+
+
+.logs-left, .logs-right, .l1, .l2, .l3 {
+    background-color: rgb(226, 68, 68);
+}
+
+.logs-left, .logs-right, .l4, .l5 {
+    background-color: rgb(124, 124, 213);
+}
+
+.cars-left, .cars-right, .r1 {
+    background-color: rgb(168, 66, 66);
+}
+
+.cars-left, .cars-right, .r2, .r3 {
+    background-color: gray;
+}
+
+.frog {
+    background-color: green;
+    }

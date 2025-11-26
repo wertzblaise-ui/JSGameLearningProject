@@ -1,0 +1,36 @@
+.grid {
+    border:1px solid black;
+    height: 250.2px;
+    width: 291.4px;
+    display: flex;
+    flex-wrap: wrap;
+    background-color: rgb(255, 255, 0);
+}
+
+.player-one {
+    background-color: red;
+    border-radius: 20px;
+    border:1px solid black;
+}
+
+.player-two {
+    background-color: blue;
+    border-radius: 20px;
+    border:1px solid black;
+}
+
+.slot {
+    background-color: white;
+    border-radius: 20px;
+    border:1px solid black;
+}
+
+.grid div {
+    height: 40px;
+    width: 40px;
+}
+
+.current-player {
+    border-radius: 20px;
+    border:1px solid black;
+}

@@ -1,0 +1,55 @@
+.body { 
+    text-align: -webkit-center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 200px 200px 200px;
+    width: 600px;
+    height: 600px;
+    background-color: #22b14c;
+    position: fixed;
+    left: 420px;
+    top: 100px;
+    border: solid #21a849 10px;
+    z-index: 1000;
+}
+
+.square {
+    height: 200px;
+    width: 200px;
+    background-image: url('images/diglett-hole.png');
+    background-repeat: no-repeat;
+    background-size: 175px;
+    background-position: center;
+}
+
+.whack {
+    height: 200px;
+    width: 200px;
+    background-image: url('images/diglett-whack.png');
+    background-repeat: no-repeat;
+    background-size: 245px;
+    background-position: bottom;
+}
+
+.play-area {
+    text-align:-webkit-center;
+    position: static;
+}
+
+.header-stats {
+    height: 158px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: #22b14c;
+    z-index: 100;
+}
+.play-area{
+    background-color: #994444;
+}

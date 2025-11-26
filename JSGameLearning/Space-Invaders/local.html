@@ -1,0 +1,62 @@
+Local
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" 
+xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex"
+xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+xmlns:wsa10="http://www.w3.org/2005/08/addressing"
+xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" 
+xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy"
+xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" 
+xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" 
+xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" 
+xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" name="BadDebt"
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+ xmlns:tns="http://BadDebt.Model/2010/BadDebtSC"
+ xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" 
+ xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" 
+ xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"  
+  targetNamespace="http://BadDebt.Model/2010/BadDebtSC">
+<wsdl:types>
+<xsd:schema targetNamespace="http://BadDebt.Model/2010/BadDebtSC/Imports">
+<xsd:import schemaLocation="http://localhost:10803/BadDebtPosting.svc?xsd=xsd0" namespace="http://BadDebt.Model/2010/BadDebtSC"/>
+<xsd:import schemaLocation="http://localhost:10803/BadDebtPosting.svc?xsd=xsd2" namespace="http://BadDebt.Model/2010/BadDebtDC"/>
+<xsd:import schemaLocation="http://localhost:10803/BadDebtPosting.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/"/>
+</xsd:schema>
+</wsdl:types>
+<wsdl:message name="PostBadDebtRequest">
+<wsdl:part name="parameters" element="tns:PostBadDebtRequest"/>
+</wsdl:message>
+<wsdl:message name="PostBadDebtResponse">
+<wsdl:part name="parameters" element="tns:PostBadDebtResponse"/>
+</wsdl:message>
+<wsdl:message name="BadDebtService_PostBadDebt_ProcessingFaultFault_FaultMessage">
+<wsdl:part xmlns:q1="http://BadDebt.Model/2010/BadDebtDC" name="detail" element="q1:ProcessingFault"/>
+</wsdl:message>
+<wsdl:portType name="BadDebtService">
+<wsdl:operation name="PostBadDebt">
+<wsdl:input wsaw:Action="PostBadDebt" name="PostBadDebtRequest" message="tns:PostBadDebtRequest"/>
+<wsdl:output wsaw:Action="http://BadDebt.Model/2010/BadDebtSC/BadDebtService/PostBadDebtResponse" name="PostBadDebtResponse" message="tns:PostBadDebtResponse"/>
+<wsdl:fault wsaw:Action="http://BadDebt.Model/2010/BadDebtSC/BadDebtService/PostBadDebtProcessingFaultFault" name="ProcessingFaultFault" message="tns:BadDebtService_PostBadDebt_ProcessingFaultFault_FaultMessage"/>
+</wsdl:operation>
+</wsdl:portType>
+<wsdl:binding name="DefaultEndpoint" type="tns:BadDebtService">
+<soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+<wsdl:operation name="PostBadDebt">
+<soap:operation soapAction="PostBadDebt" style="document"/>
+<wsdl:input name="PostBadDebtRequest">
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output name="PostBadDebtResponse">
+<soap:body use="literal"/>
+</wsdl:output>
+<wsdl:fault name="ProcessingFaultFault">
+<soap:fault name="ProcessingFaultFault" use="literal"/>
+</wsdl:fault>
+</wsdl:operation>
+</wsdl:binding>
+<wsdl:service name="BadDebt">
+<wsdl:port name="DefaultEndpoint" binding="tns:DefaultEndpoint">
+<soap:address location="http://localhost:10803/BadDebtPosting.svc"/>
+</wsdl:port>
+</wsdl:service>
+</wsdl:definitions>
